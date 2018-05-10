@@ -1,6 +1,6 @@
-deen provides the `--x509` option that prints a human-readable representation of X509 certificates in PEM format. The representation is the same as running `openssl x509 -text` with the OpenSSL CLI tool.
+deen provides the X.509 plugin that prints a human-readable representation of X.509 certificates in PEM format. The representation is the same as running `openssl x509 -text` with the OpenSSL CLI tool.
 
-In order to illustrate how to use the `--x509` option, here is an example certificate:
+In order to illustrate how to use the X.509 plugin, here is an example certificate:
 
 ```
 -----BEGIN CERTIFICATE-----
@@ -50,9 +50,9 @@ JqbaIVifYwqwNN+4lRxS3F5lNlA/il12IOgbRioLI62o8G0DaEUQgHNf8vSG
 This certificate can be printed by deen by either supplying the filename (where the certificate is stored) or by piping it into STDIN:
 
 ```bash
-$ deen --x509 cert.pem
+$ deen -p x509 cert.pem
 or
-$ cat cert.pem | deen --x509 -
+$ cat cert.pem | deen -p x509 -
 Certificate:
     Data:
         Version: 3 (0x2)
@@ -96,7 +96,7 @@ Certificate:
 This option can also be used with OpenSSL's s_client to print certificates of SSL/TLS enabled services:
 
 ```bash
-$ openssl s_client -showcerts -connect github.com:443 </dev/null 2>/dev/null | deen --x509 -
+$ openssl s_client -showcerts -connect github.com:443 </dev/null 2>/dev/null | deen -p x509 -
 ```
 
 ### Certificates in DER format
@@ -104,7 +104,7 @@ $ openssl s_client -showcerts -connect github.com:443 </dev/null 2>/dev/null | d
 The PEM format is just a Base64-encoded representation of certificates with a "BEGIN CERTIFICATE" prefix and a "END CERTIFICATE" suffix. SO in order to use the `--x509` option certificates in DER formats have to be encoded first:
 
 ```bash
-$ cat cert.der | deen -e base64 - | deen --x509 -
+$ cat cert.der | deen -p base64 - | deen -p x509 -
 ```
 
 *Note*: deen will try to add the prefix and suffix to the Base64 encoded data.
