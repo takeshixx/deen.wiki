@@ -5,13 +5,13 @@ The following example will use GitHub's certificate, which can be retrieved as f
 openssl s_client -showcerts -connect github.com:443 </dev/null >cert
 ```
 
-##### Printing the plugin help
+### Printing the plugin help
 
 ```sh
 deen x509clone -h
 ```
 
-##### Clone self signed certificate
+### Clone self signed certificate
 
 The default mode `-s` will create a new self signed certificate:
 
@@ -24,7 +24,7 @@ This will result in three new files:
 * *cloned_cert.cert*: The new certificate.
 * *cloned_cert.pem*: Both the new private key and certificate in a single file.
 
-##### Clone certificate signed with CA cert/key
+### Clone certificate signed with CA cert/key
 
 Instead of creating a self signed certificate, it is possible to sign the cloned certificate with a specific CA:
 
