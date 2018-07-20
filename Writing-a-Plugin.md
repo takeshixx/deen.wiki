@@ -67,12 +67,49 @@ The `process()` function applies the plugin functionality to the input. For code
 
 The `unprocess()` function is the counterpart of `process()`. It is e.g. decode or uncompress for codecs and compressions. However, some modules like hashs will not have an `unprocess()` function because their functionality is not (easily) reversible.
 
+### process_cli()
+
+More advanced plugins might require some specific routines to be processed via the CLI. This can be implemented in the `process_cli()` function, which can be used to process additional CLI arguments (see `add_argparser()`) for multiple inputs or outputs.
+
+### process_gui()
+
+If a plugin requires additional inputs or outputs in the GUI, the `process_gui()` function can be used to add additional GUI elements.
+
+### add_argparser()
+
+If a plugin requires additional arguments, these can be added with the `add_argparser()` function. The function takes the main argparse object where it can cann `add_parser()`. See the following example code of the `DeenPluginX509CertificateCloner` plugin:
+
+```python
+@staticmethod
+def add_argparser(argparser, *args):
+    # Python 2 argparse does not support aliases
+    if sys.version_info.major < 3 or \
+        (sys.version_info.major == 3 and
+            sys.version_info.minor < 2):
+        parser = argparser.add_parser(DeenPluginX509CertificateCloner.cmd_name,
+                                        help=DeenPluginX509CertificateCloner.cmd_help)
+    else:
+        parser = argparser.add_parser(DeenPluginX509CertificateCloner.cmd_name,
+                                        help=DeenPluginX509CertificateCloner.cmd_help,
+                                        aliases=DeenPluginX509CertificateCloner.aliases)
+    parser.add_argument('CERT_TO_CLONE')
+    parser.add_argument('-o', '--out', help='name of output files (w/o extension)',
+                        default='cloned_cert', metavar='filename')
+    parser.add_argument('-a', '--signature-algorithm', help='hash algorithm for signature', default=None,
+                        type=str.lower, metavar='algorithm')
+    xor = parser.add_mutually_exclusive_group(required=True)
+    xor.add_argument('-s', '--self-signed', action='store_true', dest='self_signed')
+    xor.add_argument('CA_CERT', nargs='?')
+    parser.add_argument('CA_KEY', nargs='?')
+```
+
 ## Plugin Categories
 
 Plugins are split into the following modules:
 
 * codecs
 * compressions
+* assemblies
 * formatters
 * hashs
 * misc
