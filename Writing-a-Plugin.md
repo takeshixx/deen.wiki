@@ -1,4 +1,4 @@
-Writing new plugins for deen should be fairly simple. Each plugin must be a subclass of `DeenPlugin`. The following example plugin (available in `tests/example_plugin.py`) must put in `plugins/codecs/example.py`:
+Writing new plugins for deen should be fairly simple. Each plugin must be a subclass of `DeenPlugin`. The following example plugin (available in `tests/example_plugin.py`) must be put in `plugins/codecs/example.py`:
 
 ```python
 import sys
@@ -37,11 +37,6 @@ class DeenPluginExample(DeenPlugin):
         if data.endswith(b'EXAMPLEPLUGINSTUFF'):
             data = data[:-18]
         return data
-```
-In order to use the plugin, it has to be imported in the codecs module (`plugins/codecs/__init__.py`):
-
-```python
-from .example import DeenPluginExample
 ```
 ### Plugin Metadata
 
