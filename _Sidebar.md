@@ -2,6 +2,7 @@
 * [Writing a Plugin](https://github.com/takeshixx/deen/wiki/Writing-a-Plugin)
   * [Writing a Plugin with a Subcommand](https://github.com/takeshixx/deen/wiki/Writing-a-Plugin-with-a-Subcommand)
 * [Using the CLI](https://github.com/takeshixx/deen/wiki/Using-the-CLI)
+* [Using the GUI](https://github.com/takeshixx/deen/wiki/Using-the-GUI)
 * [Plugins](https://github.com/takeshixx/deen/wiki/Plugins)
   * [JWT](https://github.com/takeshixx/deen/wiki/jwt)
   * [X.509 Certificates](https://github.com/takeshixx/deen/wiki/X.509-Certificates)
